@@ -108,7 +108,7 @@ Licensed under GPL v3.0.
 Handwritten pages live in `docs/content`; `docs/site.json` controls navigation and API assembly inputs.
 The shared Docker image supplies VitePress, Vale and Sesharp. Generated API pages and site output stay outside the source documentation.
 
-Run `python3 docs/preview.py` with Docker and the .NET 10 SDK installed, or select **Preview documentation** in a JetBrains IDE.
+Run `python3 docs/preview.py` with Docker and the .NET 11 SDK installed, or select **Preview documentation** in a JetBrains IDE.
 The preview is available at `http://localhost:5173/BinaryPrimitives/`. Restart after editing source pages.
 
 The short project workflows delegate builds and documentation validation to the shared `dotnet/project` composite action. API project paths are read from `docs/site.json`.

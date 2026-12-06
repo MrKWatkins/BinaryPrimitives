@@ -30,7 +30,7 @@
   "api": {
     "generator": "sesharp",
     "assemblies": [
-      "src/MrKWatkins.BinaryPrimitives/bin/Release/net10.0/MrKWatkins.BinaryPrimitives.dll"
+      "src/MrKWatkins.BinaryPrimitives/bin/Release/net11.0/MrKWatkins.BinaryPrimitives.dll"
     ]
   }
 }
