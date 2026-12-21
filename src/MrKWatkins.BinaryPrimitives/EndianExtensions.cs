@@ -11,6 +11,17 @@ public static class EndianExtensions
     extension(Endian endian)
     {
         /// <summary>
+        /// Composes an <see cref="Int24" /> from three bytes.
+        /// </summary>
+        /// <param name="byte0">The first byte.</param>
+        /// <param name="byte1">The second byte.</param>
+        /// <param name="byte2">The third byte.</param>
+        /// <returns>The composed <see cref="Int24" /> value.</returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 ToInt24(byte byte0, byte byte1, byte byte2) => Int24.FromBits(endian.ToUInt24(byte0, byte1, byte2));
+
+        /// <summary>
         /// Composes a <see cref="UInt24" /> from three bytes.
         /// </summary>
         /// <param name="byte0">The first byte.</param>

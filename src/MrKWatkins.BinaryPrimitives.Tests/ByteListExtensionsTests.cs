@@ -270,4 +270,25 @@ public sealed class ByteListExtensionsTests
         bytes.SetUInt16(1, 0x1234, Endian.Big);
         bytes.Should().SequenceEqual(0x01, 0x12, 0x34, 0x04);
     }
+
+    [Test]
+    public void GetInt24()
+    {
+        List<byte> bytes = [0xAA, 0xFE, 0xFF, 0x80, 0xBB];
+
+        ((int)bytes.GetInt24(1)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(1, Endian.Little)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(1, Endian.Big)).Should().Equal(-65664);
+    }
+
+    [Test]
+    public void SetInt24()
+    {
+        List<byte> bytes = [0xAA, 0xFE, 0xFF, 0x80, 0xBB];
+
+        bytes.SetInt24(1, Int24.MinValue);
+        bytes.Should().SequenceEqual(0xAA, 0, 0, 0x80, 0xBB);
+        bytes.SetInt24(1, Int24.MinValue, Endian.Big);
+        bytes.Should().SequenceEqual(0xAA, 0x80, 0, 0, 0xBB);
+    }
 }

@@ -1194,6 +1194,11 @@ public readonly struct UInt24 :
             return new UInt24(checked((uint)(short)(object)value), false);
         }
 
+        if (typeof(TOther) == typeof(Int24))
+        {
+            return CreateChecked((int)(Int24)(object)value);
+        }
+
         if (typeof(TOther) == typeof(int))
         {
             return new UInt24(checked((uint)(int)(object)value), true);
@@ -1270,6 +1275,11 @@ public readonly struct UInt24 :
         {
             var v = (short)(object)value;
             return new UInt24(v < 0 ? 0u : (uint)v);
+        }
+
+        if (typeof(TOther) == typeof(Int24))
+        {
+            return CreateSaturating((int)(Int24)(object)value);
         }
 
         if (typeof(TOther) == typeof(int))
@@ -1370,6 +1380,11 @@ public readonly struct UInt24 :
         if (typeof(TOther) == typeof(short))
         {
             return new UInt24((uint)(short)(object)value & MaxValueUInt32);
+        }
+
+        if (typeof(TOther) == typeof(Int24))
+        {
+            return CreateTruncating((int)(Int24)(object)value);
         }
 
         if (typeof(TOther) == typeof(int))

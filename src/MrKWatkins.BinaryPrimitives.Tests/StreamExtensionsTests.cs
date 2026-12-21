@@ -481,4 +481,29 @@ public sealed class StreamExtensionsTests
         await bytes.WriteUInt64Async(0x1234567890ABCDEF, Endian.Big);
         bytes.ToArray().Should().SequenceEqual(0x01, 0xEF, 0xCD, 0xAB, 0x90, 0x78, 0x56, 0x34, 0x12, 0x12, 0x34, 0x56, 0x78, 0x90, 0xAB, 0xCD, 0xEF);
     }
+
+    [Test]
+    public void ReadInt24OrThrow()
+    {
+        using var stream = new MemoryStream();
+        stream.WriteInt24(Int24.MinValue);
+        stream.WriteInt24(Int24.MaxValue, Endian.Big);
+        stream.ToArray().Should().SequenceEqual(0, 0, 128, 127, 255, 255);
+        stream.Position = 0;
+        stream.ReadInt24OrThrow().Should().Equal(Int24.MinValue);
+        stream.ReadInt24OrThrow(Endian.Big).Should().Equal(Int24.MaxValue);
+        AssertThat.Invoking(() => stream.ReadInt24OrThrow()).Should().Throw<EndOfStreamException>();
+    }
+
+    [Test]
+    public async Task ReadInt24OrThrowAsync()
+    {
+        await using var stream = new MemoryStream();
+        await stream.WriteInt24Async(Int24.MinValue, Endian.Big);
+        await stream.WriteInt24Async(Int24.MaxValue);
+        stream.ToArray().Should().SequenceEqual(128, 0, 0, 255, 255, 127);
+        stream.Position = 0;
+        (await stream.ReadInt24OrThrowAsync(Endian.Big)).Should().Equal(Int24.MinValue);
+        (await stream.ReadInt24OrThrowAsync()).Should().Equal(Int24.MaxValue);
+    }
 }

@@ -85,4 +85,13 @@ public sealed class ByteICollectionExtensionsTests
         bytes.AddUInt64(0x1234567890ABCDEFUL, Endian.Big);
         bytes.Should().SequenceEqual(0x01, 0xEF, 0xCD, 0xAB, 0x90, 0x78, 0x56, 0x34, 0x12, 0x12, 0x34, 0x56, 0x78, 0x90, 0xAB, 0xCD, 0xEF);
     }
+
+    [Test]
+    public void AddInt24()
+    {
+        ICollection<byte> bytes = new List<byte>();
+        bytes.AddInt24(Int24.MinValue);
+        bytes.AddInt24(Int24.MaxValue, Endian.Big);
+        bytes.Should().SequenceEqual(0, 0, 128, 127, 255, 255);
+    }
 }

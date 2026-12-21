@@ -15,6 +15,10 @@
       "link": "/reading-and-writing"
     },
     {
+      "text": "Int24",
+      "link": "/int24"
+    },
+    {
       "text": "UInt24",
       "link": "/uint24"
     },

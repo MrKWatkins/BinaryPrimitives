@@ -42,6 +42,13 @@ public static class ByteICollectionExtensions
         }
 
         /// <summary>
+        /// Adds an <see cref="Int24" /> to a byte collection.
+        /// </summary>
+        /// <param name="value">The <see cref="Int24" /> value to add.</param>
+        /// <param name="endian">The endianness to use.</param>
+        public void AddInt24(Int24 value, Endian endian = Endian.Little) => bytes.AddUInt24(value.Bits, endian);
+
+        /// <summary>
         /// Adds a <see cref="UInt24" /> to a byte collection.
         /// </summary>
         /// <param name="value">The <see cref="UInt24" /> value to add.</param>

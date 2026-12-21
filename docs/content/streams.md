@@ -77,16 +77,39 @@ supported by the library. See
 The methods available are:
 
 **Reading (synchronous):** [`ReadByteOrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadByteOrThrow.md), [`ReadExactly`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadExactly.md), [`ReadAllBytes`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadAllBytes.md),
-[`ReadInt16OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt16OrThrow.md), [`ReadUInt16OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt16OrThrow.md), [`ReadUInt24OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt24OrThrow.md), [`ReadInt32OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt32OrThrow.md),
-[`ReadUInt32OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt32OrThrow.md), [`ReadInt64OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt64OrThrow.md), [`ReadUInt64OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt64OrThrow.md).
+[`ReadInt16OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt16OrThrow.md),
+[`ReadUInt16OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt16OrThrow.md),
+[`ReadInt24OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt24OrThrow.md),
+[`ReadUInt24OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt24OrThrow.md),
+[`ReadInt32OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt32OrThrow.md),
+[`ReadUInt32OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt32OrThrow.md),
+[`ReadInt64OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt64OrThrow.md),
+[`ReadUInt64OrThrow`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt64OrThrow.md).
 
-**Writing (synchronous):** [`WriteInt16`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt16.md), [`WriteUInt16`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt16.md), [`WriteUInt24`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt24.md), [`WriteInt32`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt32.md),
-[`WriteUInt32`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt32.md), [`WriteInt64`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt64.md), [`WriteUInt64`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt64.md).
+**Writing (synchronous):** [`WriteInt16`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt16.md),
+[`WriteUInt16`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt16.md),
+[`WriteInt24`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt24.md),
+[`WriteUInt24`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt24.md),
+[`WriteInt32`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt32.md),
+[`WriteUInt32`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt32.md),
+[`WriteInt64`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt64.md),
+[`WriteUInt64`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt64.md).
 
 **Reading (asynchronous):** [`ReadByteOrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadByteOrThrowAsync.md), [`ReadExactlyAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadExactlyAsync.md), [`ReadAllBytesAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadAllBytesAsync.md),
-[`ReadInt16OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt16OrThrowAsync.md), [`ReadUInt16OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt16OrThrowAsync.md), [`ReadUInt24OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt24OrThrowAsync.md),
-[`ReadInt32OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt32OrThrowAsync.md), [`ReadUInt32OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt32OrThrowAsync.md), [`ReadInt64OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt64OrThrowAsync.md),
+[`ReadInt16OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt16OrThrowAsync.md),
+[`ReadUInt16OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt16OrThrowAsync.md),
+[`ReadInt24OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt24OrThrowAsync.md),
+[`ReadUInt24OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt24OrThrowAsync.md),
+[`ReadInt32OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt32OrThrowAsync.md),
+[`ReadUInt32OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt32OrThrowAsync.md),
+[`ReadInt64OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadInt64OrThrowAsync.md),
 [`ReadUInt64OrThrowAsync`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/ReadUInt64OrThrowAsync.md).
 
-**Writing (asynchronous):** [`WriteInt16Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt16Async.md), [`WriteUInt16Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt16Async.md), [`WriteUInt24Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt24Async.md), [`WriteInt32Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt32Async.md),
-[`WriteUInt32Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt32Async.md), [`WriteInt64Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt64Async.md), [`WriteUInt64Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt64Async.md).
+**Writing (asynchronous):** [`WriteInt16Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt16Async.md),
+[`WriteUInt16Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt16Async.md),
+[`WriteInt24Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt24Async.md),
+[`WriteUInt24Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt24Async.md),
+[`WriteInt32Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt32Async.md),
+[`WriteUInt32Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt32Async.md),
+[`WriteInt64Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteInt64Async.md),
+[`WriteUInt64Async`](api/MrKWatkins.BinaryPrimitives/StreamExtensions/WriteUInt64Async.md).

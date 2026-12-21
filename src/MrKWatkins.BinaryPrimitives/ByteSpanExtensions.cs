@@ -148,12 +148,29 @@ public static class ByteSpanExtensions
         }
 
         /// <summary>
+        /// Reads a little-endian <see cref="Int24" /> from a span of bytes.
+        /// </summary>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24() => Int24.FromBits(bytes.GetUInt24());
+
+        /// <summary>
         /// Reads a little-endian <see cref="UInt24" /> from a span of bytes.
         /// </summary>
         /// <returns>The <see cref="UInt24" /> value.</returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public UInt24 GetUInt24() => new((uint)(bytes[0] | (bytes[1] << 8) | (bytes[2] << 16)));
+
+        /// <summary>
+        /// Reads an <see cref="Int24" /> from a span of bytes using the specified endianness.
+        /// </summary>
+        /// <param name="endian">The endianness to use.</param>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24(Endian endian) => Int24.FromBits(bytes.GetUInt24(endian));
 
         /// <summary>
         /// Reads a <see cref="UInt24" /> from a span of bytes using the specified endianness.
@@ -168,6 +185,13 @@ public static class ByteSpanExtensions
                 : new((uint)((bytes[0] << 16) | (bytes[1] << 8) | bytes[2]));
 
         /// <summary>
+        /// Writes a little-endian <see cref="Int24" /> to a span of bytes.
+        /// </summary>
+        /// <param name="value">The <see cref="Int24" /> value to write.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void SetInt24(Int24 value) => bytes.SetUInt24(value.Bits);
+
+        /// <summary>
         /// Writes a little-endian <see cref="UInt24" /> to a span of bytes.
         /// </summary>
         /// <param name="value">The <see cref="UInt24" /> value to write.</param>
@@ -179,6 +203,14 @@ public static class ByteSpanExtensions
             bytes[1] = (byte)(v >> 8);
             bytes[2] = (byte)(v >> 16);
         }
+
+        /// <summary>
+        /// Writes an <see cref="Int24" /> to a span of bytes using the specified endianness.
+        /// </summary>
+        /// <param name="value">The <see cref="Int24" /> value to write.</param>
+        /// <param name="endian">The endianness to use.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void SetInt24(Int24 value, Endian endian) => bytes.SetUInt24(value.Bits, endian);
 
         /// <summary>
         /// Writes a <see cref="UInt24" /> to a span of bytes using the specified endianness.

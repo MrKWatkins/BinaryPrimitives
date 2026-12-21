@@ -13,6 +13,7 @@ The following primitive types can be read and written:
 | ------------- | --------- | ---- |
 | `Int16`       | [`short`](https://learn.microsoft.com/en-us/dotnet/api/system.int16)   | 2 bytes |
 | `UInt16`      | [`ushort`](https://learn.microsoft.com/en-us/dotnet/api/system.uint16)  | 2 bytes |
+| `Int24`       | [`Int24`](int24.md)                                                    | 3 bytes |
 | `UInt24`      | [`UInt24`](uint24.md)                                                  | 3 bytes |
 | `Int32`       | [`int`](https://learn.microsoft.com/en-us/dotnet/api/system.int32)     | 4 bytes |
 | `UInt32`      | [`uint`](https://learn.microsoft.com/en-us/dotnet/api/system.uint32)    | 4 bytes |

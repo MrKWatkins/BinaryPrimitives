@@ -13,4 +13,11 @@ public sealed class EndianExtensionsTests
         Endian.Little.ToUInt16(0x12, 0x34).Should().Equal(0x3412);
         Endian.Big.ToUInt16(0x12, 0x34).Should().Equal(0x1234);
     }
+
+    [Test]
+    public void ToInt24()
+    {
+        Endian.Big.ToInt24(128, 0, 0).Should().Equal(Int24.MinValue);
+        Endian.Little.ToInt24(255, 255, 127).Should().Equal(Int24.MaxValue);
+    }
 }

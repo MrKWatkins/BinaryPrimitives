@@ -3,4 +3,5 @@ endianness
 nibble
 nibbles
 OakEmu
+Int24
 UInt24

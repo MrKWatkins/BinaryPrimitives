@@ -120,4 +120,14 @@ public sealed class ByteReadOnlySpanExtensionsTests
         bytes.GetUInt16(Endian.Little).Should().Equal(0x0201);
         bytes.GetUInt16(Endian.Big).Should().Equal(0x0102);
     }
+
+    [Test]
+    public void GetInt24()
+    {
+        ReadOnlySpan<byte> bytes = [0xFE, 0xFF, 0x80];
+
+        ((int)bytes.GetInt24()).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(Endian.Little)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(Endian.Big)).Should().Equal(-65664);
+    }
 }

@@ -6,6 +6,18 @@ namespace MrKWatkins.BinaryPrimitives.Tests;
 
 public sealed class UInt24Tests
 {
+    [Test]
+    public void CreateChecked_Int24()
+    {
+        UInt24.CreateChecked(Int24.MaxValue).Should().Equal((UInt24)8388607);
+        AssertThat.Invoking(() => UInt24.CreateChecked(Int24.NegativeOne)).Should().Throw<OverflowException>();
+    }
+
+    [Test]
+    public void CreateSaturating_Int24() => UInt24.CreateSaturating(Int24.MinValue).Should().Equal(UInt24.Zero);
+
+    [Test]
+    public void CreateTruncating_Int24() => UInt24.CreateTruncating(Int24.NegativeOne).Should().Equal(UInt24.MaxValue);
 
     [Test]
     public void MinValue() => ((int)UInt24.MinValue).Should().Equal(0);
@@ -46,6 +58,7 @@ public sealed class UInt24Tests
 
     [Test]
     public void Equals_Object_WrongType()
+        // ReSharper disable once SuspiciousTypeConversion.Global
         => ((UInt24)100).Equals((object)100).Should().Equal(false);
 
     [TestCase(100, 100)]
@@ -209,7 +222,13 @@ public sealed class UInt24Tests
     public void CheckedIncrement()
     {
         var uint24Value = UInt24.MaxValue;
-        AssertThat.Invoking(() => checked(uint24Value++)).Should().Throw<OverflowException>();
+        AssertThat.Invoking(() =>
+        {
+            checked
+            {
+                uint24Value++;
+            }
+        }).Should().Throw<OverflowException>();
     }
 
     [Test]
@@ -224,7 +243,13 @@ public sealed class UInt24Tests
     public void CheckedDecrement()
     {
         var uint24Value = UInt24.MinValue;
-        AssertThat.Invoking(() => checked(uint24Value--)).Should().Throw<OverflowException>();
+        AssertThat.Invoking(() =>
+        {
+            checked
+            {
+                uint24Value--;
+            }
+        }).Should().Throw<OverflowException>();
     }
 
     [Test]
@@ -808,7 +833,7 @@ public sealed class UInt24Tests
     [Test]
     public void Parse_ReadOnlySpanByte_Overflow()
     {
-        var bytes = System.Text.Encoding.UTF8.GetBytes("16777216");
+        var bytes = "16777216"u8.ToArray();
         AssertThat.Invoking(() => UInt24.Parse(bytes, CultureInfo.InvariantCulture)).Should().Throw<OverflowException>();
     }
 
@@ -891,19 +916,19 @@ public sealed class UInt24Tests
 
     [Test]
     public void CreateChecked_UInt32()
-        => ((int)UInt24.CreateChecked<uint>(5u)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked(5u)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_UInt32_Overflow()
-        => AssertThat.Invoking(() => UInt24.CreateChecked<uint>(uint.MaxValue)).Should().Throw<OverflowException>();
+        => AssertThat.Invoking(() => UInt24.CreateChecked(uint.MaxValue)).Should().Throw<OverflowException>();
 
     [Test]
     public void CreateChecked_UInt64()
-        => ((int)UInt24.CreateChecked<ulong>(5ul)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked(5ul)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_UInt64_Overflow()
-        => AssertThat.Invoking(() => UInt24.CreateChecked<ulong>(ulong.MaxValue)).Should().Throw<OverflowException>();
+        => AssertThat.Invoking(() => UInt24.CreateChecked(ulong.MaxValue)).Should().Throw<OverflowException>();
 
     [Test]
     public void CreateChecked_SByte()
@@ -915,35 +940,35 @@ public sealed class UInt24Tests
 
     [Test]
     public void CreateChecked_Int32()
-        => ((int)UInt24.CreateChecked<int>(5)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked(5)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_Int64()
-        => ((int)UInt24.CreateChecked<long>(5L)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked(5L)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_Half()
-        => ((int)UInt24.CreateChecked<Half>(Half.One)).Should().Equal(1);
+        => ((int)UInt24.CreateChecked(Half.One)).Should().Equal(1);
 
     [Test]
     public void CreateChecked_Single()
-        => ((int)UInt24.CreateChecked<float>(5.0f)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked(5.0f)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_Double()
-        => ((int)UInt24.CreateChecked<double>(5.0)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked(5.0)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_Decimal()
-        => ((int)UInt24.CreateChecked<decimal>(5m)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked(5m)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_UInt24()
-        => ((int)UInt24.CreateChecked<UInt24>((UInt24)5)).Should().Equal(5);
+        => ((int)UInt24.CreateChecked((UInt24)5)).Should().Equal(5);
 
     [Test]
     public void CreateChecked_NotSupported()
-        => AssertThat.Invoking(() => UInt24.CreateChecked<Complex>(Complex.One)).Should().Throw<NotSupportedException>();
+        => AssertThat.Invoking(() => UInt24.CreateChecked(Complex.One)).Should().Throw<NotSupportedException>();
 
     [Test]
     public void CreateSaturating_Byte()
@@ -955,19 +980,19 @@ public sealed class UInt24Tests
 
     [Test]
     public void CreateSaturating_UInt32()
-        => ((int)UInt24.CreateSaturating<uint>(5u)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating(5u)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_UInt32_Saturates()
-        => ((int)UInt24.CreateSaturating<uint>(uint.MaxValue)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(uint.MaxValue)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_UInt64()
-        => ((int)UInt24.CreateSaturating<ulong>(5ul)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating(5ul)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_UInt64_Saturates()
-        => ((int)UInt24.CreateSaturating<ulong>(ulong.MaxValue)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(ulong.MaxValue)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_SByte()
@@ -987,95 +1012,95 @@ public sealed class UInt24Tests
 
     [Test]
     public void CreateSaturating_Int32()
-        => ((int)UInt24.CreateSaturating<int>(5)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating(5)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_Int32_Negative()
-        => ((int)UInt24.CreateSaturating<int>(-1)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(-1)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Int32_Saturates()
-        => ((int)UInt24.CreateSaturating<int>(16777216)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(16777216)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_Int64()
-        => ((int)UInt24.CreateSaturating<long>(5L)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating(5L)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_Int64_Negative()
-        => ((int)UInt24.CreateSaturating<long>(-1L)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(-1L)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Int64_Saturates()
-        => ((int)UInt24.CreateSaturating<long>(16777216L)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(16777216L)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_Half()
-        => ((int)UInt24.CreateSaturating<Half>(Half.One)).Should().Equal(1);
+        => ((int)UInt24.CreateSaturating(Half.One)).Should().Equal(1);
 
     [Test]
     public void CreateSaturating_Half_NaN()
-        => ((int)UInt24.CreateSaturating<Half>(Half.NaN)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(Half.NaN)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Half_Negative()
-        => ((int)UInt24.CreateSaturating<Half>(-Half.One)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(-Half.One)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Half_Saturates()
-        => ((int)UInt24.CreateSaturating<Half>(Half.PositiveInfinity)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(Half.PositiveInfinity)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_Single()
-        => ((int)UInt24.CreateSaturating<float>(5.0f)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating(5.0f)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_Single_NaN()
-        => ((int)UInt24.CreateSaturating<float>(float.NaN)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(float.NaN)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Single_Negative()
-        => ((int)UInt24.CreateSaturating<float>(-1.0f)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(-1.0f)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Single_Saturates()
-        => ((int)UInt24.CreateSaturating<float>(float.MaxValue)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(float.MaxValue)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_Double()
-        => ((int)UInt24.CreateSaturating<double>(5.0)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating(5.0)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_Double_NaN()
-        => ((int)UInt24.CreateSaturating<double>(double.NaN)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(double.NaN)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Double_Negative()
-        => ((int)UInt24.CreateSaturating<double>(-1.0)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(-1.0)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Double_Saturates()
-        => ((int)UInt24.CreateSaturating<double>(double.MaxValue)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(double.MaxValue)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_Decimal()
-        => ((int)UInt24.CreateSaturating<decimal>(5m)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating(5m)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_Decimal_Negative()
-        => ((int)UInt24.CreateSaturating<decimal>(-1m)).Should().Equal(0);
+        => ((int)UInt24.CreateSaturating(-1m)).Should().Equal(0);
 
     [Test]
     public void CreateSaturating_Decimal_Saturates()
-        => ((int)UInt24.CreateSaturating<decimal>(16777216m)).Should().Equal(16777215);
+        => ((int)UInt24.CreateSaturating(16777216m)).Should().Equal(16777215);
 
     [Test]
     public void CreateSaturating_UInt24()
-        => ((int)UInt24.CreateSaturating<UInt24>((UInt24)5)).Should().Equal(5);
+        => ((int)UInt24.CreateSaturating((UInt24)5)).Should().Equal(5);
 
     [Test]
     public void CreateSaturating_NotSupported()
-        => AssertThat.Invoking(() => UInt24.CreateSaturating<Complex>(Complex.One)).Should().Throw<NotSupportedException>();
+        => AssertThat.Invoking(() => UInt24.CreateSaturating(Complex.One)).Should().Throw<NotSupportedException>();
 
     [Test]
     public void CreateTruncating_Byte()
@@ -1087,19 +1112,19 @@ public sealed class UInt24Tests
 
     [Test]
     public void CreateTruncating_UInt32()
-        => ((int)UInt24.CreateTruncating<uint>(5u)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating(5u)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_UInt32_Truncates()
-        => ((int)UInt24.CreateTruncating<uint>(0xFFFFFFFFu)).Should().Equal(0xFFFFFF);
+        => ((int)UInt24.CreateTruncating(0xFFFFFFFFu)).Should().Equal(0xFFFFFF);
 
     [Test]
     public void CreateTruncating_UInt64()
-        => ((int)UInt24.CreateTruncating<ulong>(5ul)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating(5ul)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_UInt64_Truncates()
-        => ((int)UInt24.CreateTruncating<ulong>(0xFFFFFFFFFFFFFFFFul)).Should().Equal(0xFFFFFF);
+        => ((int)UInt24.CreateTruncating(0xFFFFFFFFFFFFFFFFul)).Should().Equal(0xFFFFFF);
 
     [Test]
     public void CreateTruncating_SByte()
@@ -1119,43 +1144,43 @@ public sealed class UInt24Tests
 
     [Test]
     public void CreateTruncating_Int32()
-        => ((int)UInt24.CreateTruncating<int>(5)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating(5)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_Int32_Truncates()
-        => ((int)UInt24.CreateTruncating<int>(-1)).Should().Equal(0xFFFFFF);
+        => ((int)UInt24.CreateTruncating(-1)).Should().Equal(0xFFFFFF);
 
     [Test]
     public void CreateTruncating_Int64()
-        => ((int)UInt24.CreateTruncating<long>(5L)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating(5L)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_Int64_Truncates()
-        => ((int)UInt24.CreateTruncating<long>(-1L)).Should().Equal(0xFFFFFF);
+        => ((int)UInt24.CreateTruncating(-1L)).Should().Equal(0xFFFFFF);
 
     [Test]
     public void CreateTruncating_Half()
-        => ((int)UInt24.CreateTruncating<Half>(Half.One)).Should().Equal(1);
+        => ((int)UInt24.CreateTruncating(Half.One)).Should().Equal(1);
 
     [Test]
     public void CreateTruncating_Single()
-        => ((int)UInt24.CreateTruncating<float>(5.0f)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating(5.0f)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_Double()
-        => ((int)UInt24.CreateTruncating<double>(5.0)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating(5.0)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_Decimal()
-        => ((int)UInt24.CreateTruncating<decimal>(5m)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating(5m)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_UInt24()
-        => ((int)UInt24.CreateTruncating<UInt24>((UInt24)5)).Should().Equal(5);
+        => ((int)UInt24.CreateTruncating((UInt24)5)).Should().Equal(5);
 
     [Test]
     public void CreateTruncating_NotSupported()
-        => AssertThat.Invoking(() => UInt24.CreateTruncating<Complex>(Complex.One)).Should().Throw<NotSupportedException>();
+        => AssertThat.Invoking(() => UInt24.CreateTruncating(Complex.One)).Should().Throw<NotSupportedException>();
 
     [Test]
     public void TryReadBigEndian_EmptySource()
@@ -1249,24 +1274,24 @@ public sealed class UInt24Tests
     [Test]
     public void TryConvertFromChecked_UInt32()
     {
-        TryConvertFromChecked<uint>(100u, out var result).Should().Equal(true);
+        TryConvertFromChecked(100u, out var result).Should().Equal(true);
         ((int)result).Should().Equal(100);
     }
 
     [Test]
     public void TryConvertFromChecked_UInt32_Overflow() =>
-        AssertThat.Invoking(() => TryConvertFromChecked<uint>(uint.MaxValue, out _)).Should().Throw<OverflowException>();
+        AssertThat.Invoking(() => TryConvertFromChecked(uint.MaxValue, out _)).Should().Throw<OverflowException>();
 
     [Test]
     public void TryConvertFromChecked_UInt64()
     {
-        TryConvertFromChecked<ulong>(100ul, out var result).Should().Equal(true);
+        TryConvertFromChecked(100ul, out var result).Should().Equal(true);
         ((int)result).Should().Equal(100);
     }
 
     [Test]
     public void TryConvertFromChecked_UInt64_Overflow() =>
-        AssertThat.Invoking(() => TryConvertFromChecked<ulong>(ulong.MaxValue, out _)).Should().Throw<OverflowException>();
+        AssertThat.Invoking(() => TryConvertFromChecked(ulong.MaxValue, out _)).Should().Throw<OverflowException>();
 
     [Test]
     public void TryConvertFromChecked_NUInt()
@@ -1281,33 +1306,33 @@ public sealed class UInt24Tests
 
     [Test]
     public void TryConvertFromChecked_Unsupported() =>
-        TryConvertFromChecked<int>(42, out _).Should().Equal(false);
+        TryConvertFromChecked(42, out _).Should().Equal(false);
 
     [Test]
     public void TryConvertFromSaturating_UInt32()
     {
-        TryConvertFromSaturating<uint>(100u, out var result).Should().Equal(true);
+        TryConvertFromSaturating(100u, out var result).Should().Equal(true);
         ((int)result).Should().Equal(100);
     }
 
     [Test]
     public void TryConvertFromSaturating_UInt32_Saturates()
     {
-        TryConvertFromSaturating<uint>(uint.MaxValue, out var result).Should().Equal(true);
+        TryConvertFromSaturating(uint.MaxValue, out var result).Should().Equal(true);
         result.Should().Equal(UInt24.MaxValue);
     }
 
     [Test]
     public void TryConvertFromSaturating_UInt64()
     {
-        TryConvertFromSaturating<ulong>(100ul, out var result).Should().Equal(true);
+        TryConvertFromSaturating(100ul, out var result).Should().Equal(true);
         ((int)result).Should().Equal(100);
     }
 
     [Test]
     public void TryConvertFromSaturating_UInt64_Saturates()
     {
-        TryConvertFromSaturating<ulong>(ulong.MaxValue, out var result).Should().Equal(true);
+        TryConvertFromSaturating(ulong.MaxValue, out var result).Should().Equal(true);
         result.Should().Equal(UInt24.MaxValue);
     }
 
@@ -1327,33 +1352,33 @@ public sealed class UInt24Tests
 
     [Test]
     public void TryConvertFromSaturating_Unsupported() =>
-        TryConvertFromSaturating<int>(42, out _).Should().Equal(false);
+        TryConvertFromSaturating(42, out _).Should().Equal(false);
 
     [Test]
     public void TryConvertFromTruncating_UInt32()
     {
-        TryConvertFromTruncating<uint>(0x123456u, out var result).Should().Equal(true);
+        TryConvertFromTruncating(0x123456u, out var result).Should().Equal(true);
         ((int)result).Should().Equal(0x123456);
     }
 
     [Test]
     public void TryConvertFromTruncating_UInt32_Truncates()
     {
-        TryConvertFromTruncating<uint>(0x01234567u, out var result).Should().Equal(true);
+        TryConvertFromTruncating(0x01234567u, out var result).Should().Equal(true);
         ((int)result).Should().Equal(0x234567);
     }
 
     [Test]
     public void TryConvertFromTruncating_UInt64()
     {
-        TryConvertFromTruncating<ulong>(0x123456ul, out var result).Should().Equal(true);
+        TryConvertFromTruncating(0x123456ul, out var result).Should().Equal(true);
         ((int)result).Should().Equal(0x123456);
     }
 
     [Test]
     public void TryConvertFromTruncating_UInt64_Truncates()
     {
-        TryConvertFromTruncating<ulong>(0x0123456789ABCDEFul, out var result).Should().Equal(true);
+        TryConvertFromTruncating(0x0123456789ABCDEFul, out var result).Should().Equal(true);
         ((int)result).Should().Equal(0xABCDEF);
     }
 
@@ -1373,7 +1398,7 @@ public sealed class UInt24Tests
 
     [Test]
     public void TryConvertFromTruncating_Unsupported() =>
-        TryConvertFromTruncating<int>(42, out _).Should().Equal(false);
+        TryConvertFromTruncating(42, out _).Should().Equal(false);
 
     [Test]
     public void TryConvertToChecked_Byte()

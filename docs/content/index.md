@@ -15,6 +15,10 @@ reading and writing multi-byte primitive values with configurable endianness.
 
 [Read more](reading-and-writing.md)
 
+## Int24
+
+Use [`Int24`](int24.md) to read and write signed three-byte integers. It supports arithmetic, bit operations and .NET generic maths.
+
 ## UInt24
 
 A 24-bit unsigned integer value type (`UInt24`) bridging the gap between `ushort` (16-bit) and

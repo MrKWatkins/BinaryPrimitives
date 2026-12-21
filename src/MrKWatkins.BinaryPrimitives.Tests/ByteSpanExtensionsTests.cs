@@ -270,4 +270,25 @@ public sealed class ByteSpanExtensionsTests
         bytes.SetUInt16(0x1234, Endian.Big);
         bytes.ToArray().Should().SequenceEqual(0x12, 0x34);
     }
+
+    [Test]
+    public void GetInt24()
+    {
+        Span<byte> bytes = [0xFE, 0xFF, 0x80];
+
+        ((int)bytes.GetInt24()).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(Endian.Little)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(Endian.Big)).Should().Equal(-65664);
+    }
+
+    [Test]
+    public void SetInt24()
+    {
+        Span<byte> bytes = [0xFE, 0xFF, 0x80];
+
+        bytes.SetInt24(Int24.MinValue);
+        bytes.ToArray().Should().SequenceEqual(0, 0, 0x80);
+        bytes.SetInt24(Int24.MinValue, Endian.Big);
+        bytes.ToArray().Should().SequenceEqual(0x80, 0, 0);
+    }
 }

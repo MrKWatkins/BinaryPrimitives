@@ -157,4 +157,14 @@ public sealed class ByteIReadOnlyListExtensionsTests
         var destination = new byte[6];
         source.Invoking(s => s.CopyTo(destination, 3)).Should().Throw<ArgumentException>();
     }
+
+    [Test]
+    public void GetInt24()
+    {
+        IReadOnlyList<byte> bytes = [0xAA, 0xFE, 0xFF, 0x80, 0xBB];
+
+        ((int)bytes.GetInt24(1)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(1, Endian.Little)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(1, Endian.Big)).Should().Equal(-65664);
+    }
 }

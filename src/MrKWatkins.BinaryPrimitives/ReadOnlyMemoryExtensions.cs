@@ -85,6 +85,15 @@ public static class ReadOnlyMemoryExtensions
         public long GetInt64(int index, Endian endian) => bytes.Span[index..].GetInt64(endian);
 
         /// <summary>
+        /// Reads a little-endian <see cref="Int24" /> from read-only memory at the specified index.
+        /// </summary>
+        /// <param name="index">The zero-based index to read from.</param>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24(int index) => Int24.FromBits(bytes.GetUInt24(index));
+
+        /// <summary>
         /// Reads a little-endian <see cref="UInt24" /> from read-only memory at the specified index.
         /// </summary>
         /// <param name="index">The zero-based index to read from.</param>
@@ -92,6 +101,16 @@ public static class ReadOnlyMemoryExtensions
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public UInt24 GetUInt24(int index) => bytes.Span[index..].GetUInt24();
+
+        /// <summary>
+        /// Reads an <see cref="Int24" /> from read-only memory at the specified index using the specified endianness.
+        /// </summary>
+        /// <param name="index">The zero-based index to read from.</param>
+        /// <param name="endian">The endianness to use.</param>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24(int index, Endian endian) => Int24.FromBits(bytes.GetUInt24(index, endian));
 
         /// <summary>
         /// Reads a <see cref="UInt24" /> from read-only memory at the specified index using the specified endianness.

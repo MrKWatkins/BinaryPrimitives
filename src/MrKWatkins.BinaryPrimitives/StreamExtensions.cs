@@ -91,6 +91,15 @@ public static class StreamExtensions
         }
 
         /// <summary>
+        /// Reads an <see cref="Int24" /> from the stream, throwing <see cref="EndOfStreamException" /> if the end of the stream has been reached.
+        /// </summary>
+        /// <param name="endian">The endianness to use.</param>
+        /// <returns>The <see cref="Int24" /> value read from the stream.</returns>
+        /// <exception cref="EndOfStreamException">The end of the stream has been reached.</exception>
+        [MustUseReturnValue]
+        public Int24 ReadInt24OrThrow(Endian endian = Endian.Little) => Int24.FromBits(stream.ReadUInt24OrThrow(endian));
+
+        /// <summary>
         /// Reads a <see cref="UInt24" /> from the stream, throwing <see cref="EndOfStreamException" /> if the end of the stream has been reached.
         /// </summary>
         /// <param name="endian">The endianness to use.</param>
@@ -98,6 +107,13 @@ public static class StreamExtensions
         /// <exception cref="EndOfStreamException">The end of the stream has been reached.</exception>
         [MustUseReturnValue]
         public UInt24 ReadUInt24OrThrow(Endian endian = Endian.Little) => stream.ReadExactly(3).GetUInt24(0, endian);
+
+        /// <summary>
+        /// Writes an <see cref="Int24" /> to the stream.
+        /// </summary>
+        /// <param name="value">The <see cref="Int24" /> value to write.</param>
+        /// <param name="endian">The endianness to use.</param>
+        public void WriteInt24(Int24 value, Endian endian = Endian.Little) => stream.WriteUInt24(value.Bits, endian);
 
         /// <summary>
         /// Writes a <see cref="UInt24" /> to the stream.
@@ -292,6 +308,17 @@ public static class StreamExtensions
         }
 
         /// <summary>
+        /// Reads an <see cref="Int24" /> from the stream asynchronously, throwing <see cref="EndOfStreamException" /> if the end of the stream has been reached.
+        /// </summary>
+        /// <param name="endian">The endianness to use.</param>
+        /// <param name="cancellationToken">A cancellation token.</param>
+        /// <returns>The <see cref="Int24" /> value read from the stream.</returns>
+        /// <exception cref="EndOfStreamException">The end of the stream has been reached.</exception>
+        [MustUseReturnValue]
+        public async ValueTask<Int24> ReadInt24OrThrowAsync(Endian endian = Endian.Little, CancellationToken cancellationToken = default) =>
+            Int24.FromBits(await stream.ReadUInt24OrThrowAsync(endian, cancellationToken).ConfigureAwait(false));
+
+        /// <summary>
         /// Reads a <see cref="UInt24" /> from the stream asynchronously, throwing <see cref="EndOfStreamException" /> if the end of the stream has been reached.
         /// </summary>
         /// <param name="endian">The endianness to use.</param>
@@ -304,6 +331,15 @@ public static class StreamExtensions
             var buffer = await stream.ReadExactlyAsync(3, cancellationToken).ConfigureAwait(false);
             return buffer.GetUInt24(0, endian);
         }
+
+        /// <summary>
+        /// Writes an <see cref="Int24" /> to the stream asynchronously.
+        /// </summary>
+        /// <param name="value">The <see cref="Int24" /> value to write.</param>
+        /// <param name="endian">The endianness to use.</param>
+        /// <param name="cancellationToken">A cancellation token.</param>
+        public ValueTask WriteInt24Async(Int24 value, Endian endian = Endian.Little, CancellationToken cancellationToken = default) =>
+            stream.WriteUInt24Async(value.Bits, endian, cancellationToken);
 
         /// <summary>
         /// Writes a <see cref="UInt24" /> to the stream asynchronously.

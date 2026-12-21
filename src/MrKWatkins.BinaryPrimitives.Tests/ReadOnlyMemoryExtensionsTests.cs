@@ -161,4 +161,14 @@ public sealed class ReadOnlyMemoryExtensionsTests
         bytes.GetUInt16(1, Endian.Little).Should().Equal(0x0302);
         bytes.GetUInt16(2, Endian.Big).Should().Equal(0x0304);
     }
+
+    [Test]
+    public void GetInt24()
+    {
+        ReadOnlyMemory<byte> bytes = new byte[] { 0xAA, 0xFE, 0xFF, 0x80, 0xBB };
+
+        ((int)bytes.GetInt24(1)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(1, Endian.Little)).Should().Equal(-8323074);
+        ((int)bytes.GetInt24(1, Endian.Big)).Should().Equal(-65664);
+    }
 }

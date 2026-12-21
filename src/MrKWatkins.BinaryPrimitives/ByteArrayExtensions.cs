@@ -143,6 +143,16 @@ public static class ByteArrayExtensions
         public void SetInt64(int index, long value, Endian endian) => bytes.AsSpan(index).SetInt64(value, endian);
 
         /// <summary>
+        /// Reads a little-endian <see cref="Int24" /> from a byte array at the specified index.
+        /// </summary>
+        /// <param name="index">The zero-based index to read from.</param>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [OverloadResolutionPriority(ConcreteTypePriority)]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24(int index) => Int24.FromBits(bytes.GetUInt24(index));
+
+        /// <summary>
         /// Reads a little-endian <see cref="UInt24" /> from a byte array at the specified index.
         /// </summary>
         /// <param name="index">The zero-based index to read from.</param>
@@ -151,6 +161,17 @@ public static class ByteArrayExtensions
         [OverloadResolutionPriority(ConcreteTypePriority)]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public UInt24 GetUInt24(int index) => new((uint)(Unsafe.ReadUnaligned<ushort>(ref bytes[index]) | (bytes[index + 2] << 16)));
+
+        /// <summary>
+        /// Reads an <see cref="Int24" /> from a byte array at the specified index using the specified endianness.
+        /// </summary>
+        /// <param name="index">The zero-based index to read from.</param>
+        /// <param name="endian">The endianness to use.</param>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [OverloadResolutionPriority(ConcreteTypePriority)]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24(int index, Endian endian) => Int24.FromBits(bytes.GetUInt24(index, endian));
 
         /// <summary>
         /// Reads a <see cref="UInt24" /> from a byte array at the specified index using the specified endianness.
@@ -167,6 +188,15 @@ public static class ByteArrayExtensions
                 : new((uint)((bytes[index] << 16) | (bytes[index + 1] << 8) | bytes[index + 2]));
 
         /// <summary>
+        /// Writes a little-endian <see cref="Int24" /> to a byte array at the specified index.
+        /// </summary>
+        /// <param name="index">The zero-based index to write to.</param>
+        /// <param name="value">The <see cref="Int24" /> value to write.</param>
+        [OverloadResolutionPriority(ConcreteTypePriority)]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void SetInt24(int index, Int24 value) => bytes.SetUInt24(index, value.Bits);
+
+        /// <summary>
         /// Writes a little-endian <see cref="UInt24" /> to a byte array at the specified index.
         /// </summary>
         /// <param name="index">The zero-based index to write to.</param>
@@ -180,6 +210,16 @@ public static class ByteArrayExtensions
             bytes[index + 1] = (byte)(v >> 8);
             bytes[index + 2] = (byte)(v >> 16);
         }
+
+        /// <summary>
+        /// Writes an <see cref="Int24" /> to a byte array at the specified index using the specified endianness.
+        /// </summary>
+        /// <param name="index">The zero-based index to write to.</param>
+        /// <param name="value">The <see cref="Int24" /> value to write.</param>
+        /// <param name="endian">The endianness to use.</param>
+        [OverloadResolutionPriority(ConcreteTypePriority)]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void SetInt24(int index, Int24 value, Endian endian) => bytes.SetUInt24(index, value.Bits, endian);
 
         /// <summary>
         /// Writes a <see cref="UInt24" /> to a byte array at the specified index using the specified endianness.

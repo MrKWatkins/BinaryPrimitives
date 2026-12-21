@@ -33,6 +33,8 @@ int    a = data.GetInt32(0);              // 42
 ushort b = data.GetUInt16(4, Endian.Big); // 1000
 ```
 
+Use `GetInt24` and `SetInt24` for signed three-byte integers, or `GetUInt24` and `SetUInt24` for unsigned values.
+
 Collections can have values appended directly:
 
 ```csharp

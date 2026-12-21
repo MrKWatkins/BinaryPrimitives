@@ -73,12 +73,29 @@ public static class ByteReadOnlySpanExtensions
                 : System.Buffers.Binary.BinaryPrimitives.ReadInt64BigEndian(bytes);
 
         /// <summary>
+        /// Reads a little-endian <see cref="Int24" /> from a read-only span of bytes.
+        /// </summary>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24() => Int24.FromBits(bytes.GetUInt24());
+
+        /// <summary>
         /// Reads a little-endian <see cref="UInt24" /> from a read-only span of bytes.
         /// </summary>
         /// <returns>The <see cref="UInt24" /> value.</returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public UInt24 GetUInt24() => new((uint)(bytes[0] | (bytes[1] << 8) | (bytes[2] << 16)));
+
+        /// <summary>
+        /// Reads an <see cref="Int24" /> from a read-only span of bytes using the specified endianness.
+        /// </summary>
+        /// <param name="endian">The endianness to use.</param>
+        /// <returns>The <see cref="Int24" /> value.</returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Int24 GetInt24(Endian endian) => Int24.FromBits(bytes.GetUInt24(endian));
 
         /// <summary>
         /// Reads a <see cref="UInt24" /> from a read-only span of bytes using the specified endianness.
